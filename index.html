@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TANGEDCO Electricity Calculator | Tamilnadu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span data-i18n="appTitle">TANGEDCO Bill Calculator</span>
+            </div>
+            <div class="header-controls">
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Calculator -->
+        <main class="calculator-container">
+            <div class="calculator-header">
+                <h1 data-i18n="mainTitle">Tamilnadu Electricity Bill Calculator</h1>
+                <p data-i18n="mainSubtitle">Calculate your bill as per TANGEDCO tariff rates with 100 units free scheme</p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button id="shareReport" class="btn btn-secondary">
+                    <i class="fas fa-share"></i>
+                    <span data-i18n="shareReport">Share Report</span>
+                </button>
+                <button id="savePDF" class="btn btn-secondary">
+                    <i class="fas fa-file-pdf"></i>
+                    <span data-i18n="savePDF">Save as PDF</span>
+                </button>
+                <button id="printReport" class="btn btn-secondary">
+                    <i class="fas fa-print"></i>
+                    <span data-i18n="printReport">Print Report</span>
+                </button>
+            </div>
+
+            <div class="calculator-grid">
+                <!-- Appliance Input Section -->
+                <div class="input-section">
+                    <div class="section-title">
+                        <i class="fas fa-plug"></i>
+                        <h2 data-i18n="addAppliances">Add Appliances</h2>
+                    </div>
+
+                    <div class="appliance-input">
+                        <div class="input-group">
+                            <label for="applianceName" data-i18n="applianceName">Appliance Name</label>
+                            <input type="text" id="applianceName" placeholder="e.g., Fan, TV, Fridge">
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="powerRating" data-i18n="powerRating">Power (Watts)</label>
+                                <input type="number" id="powerRating" placeholder="e.g., 50" min="1">
+                            </div>
+                            <div class="input-group">
+                                <label for="quantity" data-i18n="quantity">Quantity</label>
+                                <input type="number" id="quantity" value="1" min="1">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="hoursPerDay" data-i18n="hoursPerDay">Hours/Day</label>
+                                <input type="number" id="hoursPerDay" placeholder="e.g., 8" min="0" max="24" step="0.5">
+                            </div>
+                            <div class="input-group">
+                                <label for="daysPerWeek" data-i18n="daysPerWeek">Days/Week</label>
+                                <input type="number" id="daysPerWeek" value="7" min="1" max="7">
+                            </div>
+                        </div>
+
+                        <button id="addAppliance" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            <span data-i18n="addAppliance">Add Appliance</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Add Presets -->
+                    <div class="preset-section">
+                        <h3 data-i18n="quickAdd">Quick Add Common Appliances</h3>
+                        <div class="preset-grid">
+                            <button class="preset-btn" data-preset='{"name":"LED Bulb","power":10,"hours":6}'>
+                                💡 <span data-i18n="ledBulb">LED Bulb</span>
+                            </button>
+                            <button class="preset-btn" data-preset='{"name":"Ceiling Fan","power":75,"hours":8}'>
+                                🌀 <span data-i18n="ceilingFan">Ceiling Fan</span>
+                            </button>
+                            <button class="preset-btn" data-preset='{"name":"Refrigerator","power":150,"hours":24}'>
+                                ❄️ <span data-i18n="refrigerator">Refrigerator</span>
+                            </button>
+                            <button class="preset-btn" data-preset='{"name":"AC 1.5 Ton","power":1500,"hours":6}'>
+                                ❄️ <span data-i18n="ac">AC 1.5 Ton</span>
+                            </button>
+                            <button class="preset-btn" data-preset='{"name":"TV LED","power":100,"hours":4}'>
+                                📺 <span data-i18n="tv">TV LED</span>
+                            </button>
+                            <button class="preset-btn" data-preset='{"name":"Laptop","power":65,"hours":5}'>
+                                💻 <span data-i18n="laptop">Laptop</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tariff Configuration -->
+                <div class="rate-section">
+                    <div class="section-title">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h2 data-i18n="tariffSettings">Tariff Settings</h2>
+                    </div>
+
+                    <div class="rate-inputs">
+                        <div class="input-group">
+                            <label for="tariffType" data-i18n="connectionType">Connection Type</label>
+                            <select id="tariffType">
+                                <option value="domestic" data-i18n="domestic">Domestic</option>
+                                <option value="commercial" data-i18n="commercial">Commercial</option>
+                            </select>
+                        </div>
+
+                        <div class="tariff-info">
+                            <h4 data-i18n="tangedcoRates">TANGEDCO Rates (Domestic)</h4>
+                            <div class="rate-list">
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units0_100">0-100 units</span>
+                                    <span class="rate" data-i18n="free">FREE</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units101_200">101-200 units</span>
+                                    <span class="rate">₹2.25/<span data-i18n="unit">unit</span></span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units201_400">201-400 units</span>
+                                    <span class="rate">₹4.50/<span data-i18n="unit">unit</span></span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units401_500">401-500 units</span>
+                                    <span class="rate">₹6.00/<span data-i18n="unit">unit</span></span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units501_600">501-600 units</span>
+                                    <span class="rate">₹8.00/<span data-i18n="unit">unit</span></span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="range" data-i18n="units601_plus">601+ units</span>
+                                    <span class="rate">₹9.00/<span data-i18n="unit">unit</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Summary -->
+                    <div class="cost-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="totalConsumption">0 <span data-i18n="units">units</span></div>
+                                <div class="summary-label" data-i18n="monthlyConsumption">Monthly Consumption</div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-indian-rupee-sign"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="totalCost">₹0</div>
+                                <div class="summary-label" data-i18n="energyCharge">Energy Charge</div>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="monthlyCost">₹0</div>
+                                <div class="summary-label" data-i18n="totalBill">Total Bill</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appliances List -->
+            <div class="appliances-section">
+                <div class="section-title">
+                    <i class="fas fa-list"></i>
+                    <h2 data-i18n="yourAppliances">Your Appliances</h2>
+                    <span class="item-count" id="applianceCount">0 <span data-i18n="items">items</span></span>
+                </div>
+
+                <div class="appliances-list" id="appliancesList">
+                    <div class="empty-state">
+                        <i class="fas fa-plug-circle-exclamation"></i>
+                        <h3 data-i18n="noAppliances">No Appliances Added</h3>
+                        <p data-i18n="addAppliancesPrompt">Add appliances using the form above or quick add buttons</p>
+                    </div>
+                </div>
+
+                <div class="list-actions">
+                    <button id="clearAll" class="btn btn-outline">
+                        <i class="fas fa-trash"></i>
+                        <span data-i18n="clearAll">Clear All</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bill Breakdown -->
+            <div class="breakdown-section">
+                <div class="section-title">
+                    <i class="fas fa-receipt"></i>
+                    <h2 data-i18n="billBreakdown">Bill Breakdown</h2>
+                </div>
+                <div class="breakdown-content" id="billBreakdown">
+                    <div class="empty-breakdown">
+                        <i class="fas fa-calculator"></i>
+                        <p data-i18n="addAppliancesForBill">Add appliances to see bill calculation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="section-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2 data-i18n="consumptionAnalysis">Consumption Analysis</h2>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 data-i18n="powerDistribution">Power Distribution</h3>
+                        <div class="chart">
+                            <canvas id="consumptionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3 data-i18n="costBreakdown">Cost Breakdown</h3>
+                        <div class="chart">
+                            <canvas id="costBreakdownChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="shareReport">Share Report</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option" data-platform="whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </button>
+                    <button class="share-option" data-platform="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </button>
+                    <button class="share-option" data-platform="link">
+                        <i class="fas fa-link"></i>
+                        <span data-i18n="copyLink">Copy Link</span>
+                    </button>
+                </div>
+                <div class="share-preview">
+                    <h4 data-i18n="reportPreview">Report Preview</h4>
+                    <div id="sharePreview" class="preview-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
